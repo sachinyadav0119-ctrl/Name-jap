@@ -1,0 +1,223 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6b1238">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="माँ काली जप">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzZiMTIzOCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTc0IiBmaWxsPSIjZjZkNmE4Ii8+PHBhdGggZD0iTTI1NiA5NmMtMzIgNDgtOTMgODQtOTMgMTczIDAgNjIgMzkgMTEwIDkzIDE0NyA1NC0zNyA5My04NSA5My0xNDcgMC04OS02MS0xMjUtOTMtMTczeiIgZmlsbD0iIzE3MTExYiIvPjxjaXJjbGUgY3g9IjIyMiIgY3k9IjI0NCIgcj0iMTMiIGZpbGw9IiNmNmQ2YTgiLz48Y2lyY2xlIGN4PSIyOTAiIGN5PSIyNDQiIHI9IjEzIiBmaWxsPSIjZjZkNmE4Ii8+PHBhdGggZD0iTTIyNSAzMDBxMzEgMzAgNjIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjZkNmE4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjU2IDE0NXYtNDJtLTIyIDIxaDQ0IiBzdHJva2U9IiNmNmQ2YTgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
+<title>नाम जप काउंटर</title>
+<meta name="claude:search" content="नाम जप काउंटर का मोबाइल डेमो। स्क्रीन टच करके या नाम लिखकर गिनती करें, माला, दैनिक लक्ष्य, दिन और घंटे के हिसाब से रिकॉर्ड देखें। Naam jap or mantra tally counter.">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--fg:#17332f;--mut:#56706b;--card:#fff;--a:#a8265c;--t:#d5e2de;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10211f;--fg:#e6f0ed;--mut:#9ab3ad;--card:#19302d;--a:#f07aa8;--t:#2c4743}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10211f;--fg:#e6f0ed;--mut:#9ab3ad;--card:#19302d;--a:#f07aa8;--t:#2c4743}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px Mukta,sans-serif}
+main{max-width:420px;margin:auto;padding:14px;text-align:center}
+h1{font:28px 'Tiro Devanagari Hindi',serif;margin:4px}
+input{width:100%;font:inherit;padding:9px;border:1px solid var(--t);border-radius:8px;background:var(--card);color:var(--fg)}
+label{display:block;text-align:left;font-size:14px;color:var(--mut);margin-top:8px}
+.two{display:flex;gap:8px}.two>*{flex:1}
+#tap{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;margin:14px auto;display:block;border:0;cursor:pointer;touch-action:manipulation;user-select:none;padding:10px;background:conic-gradient(var(--a) var(--p,0%),var(--t) 0)}
+#tap div{height:100%;border-radius:50%;background:var(--card);color:var(--fg);display:flex;flex-direction:column;justify-content:center}
+#n{font:600 72px/1.1 Mukta,sans-serif}#nm{font:30px 'Tiro Devanagari Hindi',serif;color:var(--a)}
+button{font:inherit;color:var(--fg)}.b{padding:8px;border:1px solid var(--t);border-radius:8px;background:var(--card);flex:1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:14px}.bar{flex:1;background:var(--t);border-radius:4px;align-self:center;height:8px}.bar i{display:block;height:100%;background:var(--a);border-radius:4px}
+h2{font-size:17px;text-align:left;margin:18px 0 4px}
+#pop{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;background:var(--a);color:var(--bg);border:0;font:600 24px Mukta;touch-action:none;display:none}
+
+.backupbox{background:var(--card);border:1px solid var(--t);border-radius:10px;padding:12px;margin:12px 0;text-align:left}
+.backupbox p{font-size:14px;color:var(--mut);margin:6px 0}
+.backupbox button,.library button{margin:4px 0}
+.library details{margin:9px 0}
+.library a{color:var(--a);font-weight:600}
+.smallnote{font-size:13px;color:var(--mut)}
+</style></head><body><main>
+<h1>नाम जप काउंटर</h1>
+<div class="two"><label>नाम<input id="name" value="काली"></label><label>आज का लक्ष्य<input id="goal" type="number" min="1" value="1080"></label></div>
+<button id="tap" aria-label="एक जप जोड़ें"><div><span id="nm"></span><span id="n">0</span><span id="mala"></span></div></button>
+<p id="left" role="status"></p>
+<input id="type" placeholder="या यहाँ नाम लिखते रहें" aria-label="लिखकर जप">
+<div class="two" style="margin-top:8px"><button class="b" id="undo">एक घटाएँ</button><button class="b" id="mini">पॉपअप डेमो</button></div>
+<h2>पिछले 7 दिन</h2><div id="days"></div>
+<h2>आज किस समय कितना</h2><div id="hours"></div>
+<button class="b" id="dark" style="width:100%;margin-top:8px">काली स्क्रीन जप</button>
+<h2>संकल्प</h2><label>कुल संकल्प संख्या<input id="sk" type="number" min="1"></label><p id="skt"></p>
+<h2>आज का श्लोक</h2><p id="sh" style="font:19px/1.8 'Tiro Devanagari Hindi',serif"></p><p id="mn"></p><button class="b" id="nx">अगला श्लोक</button>
+<h2>🌺 माँ काली 🔱</h2><button class="b" id="kj" style="width:100%">"काली" नाम से जप करें</button>
+<style>details{background:var(--card);border:1px solid var(--t);border-radius:8px;padding:10px;margin-top:8px;text-align:left}summary{font-weight:600;cursor:pointer}.v{font:19px/1.9 'Tiro Devanagari Hindi',serif}.stk{position:fixed;font-size:34px;pointer-events:none;z-index:8;transition:1s ease-out}</style>
+<details><summary>पाठ याद करें</summary><select id="pk" class="b" style="width:100%"></select><p class="v" id="ln"></p><p id="pos"></p><div class="two"><button class="b" id="hd">छिपाएँ / देखें</button><button class="b" id="sp">सुनें</button><button class="b" id="nl">अगली पंक्ति</button></div></details>
+<details><summary>कथा</summary><p>दुर्गा सप्तशती (अध्याय 7) के अनुसार चण्ड और मुण्ड के आक्रमण पर देवी अम्बिका के क्रोध से उनके ललाट से काली प्रकट हुईं। उन्होंने दोनों असुरों का वध किया और चामुण्डा कहलाईं।</p><p>अध्याय 8 में रक्तबीज आता है, जिसके रक्त की हर बूँद से नया असुर बनता था। काली ने रक्त धरती पर गिरने से पहले पी लिया, तब देवी उसका अंत कर सकीं।</p><p>भाव: बुराई को जड़ से रोकना।</p></details>
+<details><summary>कालिका पुराण (परिचय)</summary><p>यह देवी-उपासना से जुड़ा उपपुराण है। इसमें सती और शिव की कथा, कामाख्या पीठ और देवी पूजा की विधियों का वर्णन है। पूरा ग्रंथ बड़ा है, इसलिए यहाँ केवल परिचय है। पढ़ने के लिए किसी विश्वसनीय प्रकाशन का हिंदी अनुवाद लें।</p></details>
+<details><summary>घर की सरल पूजा</summary><ol><li>स्नान करके साफ़ आसन पर बैठें।</li><li>माँ के चित्र के सामने दीपक और धूप जलाएँ।</li><li>लाल फूल (गुड़हल) और सात्विक भोग अर्पित करें।</li><li>ध्यान श्लोक पढ़ें, फिर नाम जप करें।</li><li>आरती करें और अंत में क्षमा प्रार्थना करें।</li></ol><p>परंपराएँ अलग-अलग हैं, अपने घर की रीति को प्राथमिकता दें। तांत्रिक साधना गुरु के बिना न करें।</p></details>
+<details><summary>मेरी चालीसा / आरती</summary><textarea id="my" rows="6" style="width:100%;font:inherit" placeholder="अपनी पुस्तक से पाठ यहाँ लिखें या चिपकाएँ। हर पंक्ति नई लाइन में रखें।"></textarea></details>
+<h2>ध्यान (5 मिनट)</h2><button class="b" id="dh" style="width:100%">ध्यान शुरू करें</button>
+<h2>रिकॉर्ड मिटाएँ</h2><div id="list" style="text-align:left"></div><div class="two"><button class="b" id="all">सब चुनें</button><button class="b" id="del">चुने हुए मिटाएँ</button></div>
+
+<section class="backupbox" id="backupArea">
+<h2 style="margin-top:0">💾 डेटा बैकअप और सुरक्षा</h2>
+<p id="backupStatus">आपका डेटा इसी ब्राउज़र में सेव होता है। सुरक्षा के लिए समय-समय पर बैकअप डाउनलोड करें।</p>
+<div class="two">
+<button class="b" id="exportBackup">बैकअप डाउनलोड करें</button>
+<button class="b" id="importBackupBtn">बैकअप वापस लाएँ</button>
+</div>
+<input id="importBackupFile" type="file" accept=".json,application/json" hidden>
+<p class="smallnote">बैकअप में जप के दिनवार रिकॉर्ड, लक्ष्य, नाम, संकल्प और आपका निजी पाठ शामिल होगा। फोन/ब्राउज़र का डेटा साफ़ करने या ऐप हटाने से पहले बैकअप डाउनलोड करके सुरक्षित रखें।</p>
+</section>
+<section class="library">
+<h2>📚 माँ काली ज्ञान एवं पाठ पुस्तकालय</h2>
+<p class="smallnote">ग्रंथों के संस्करण अलग हो सकते हैं। जहाँ पूरा पाठ किसी प्रकाशक/वेबसाइट का है, वहाँ मूल स्रोत का लिंक दिया गया है।</p>
+<details open>
+<summary>🌺 श्री काली चालीसा</summary>
+<p>प्रचलित हिंदी काली चालीसा में दोहा और 40 चौपाइयाँ हैं। पाठ के शब्द अलग-अलग पुस्तकों/परंपराओं में थोड़ा बदल सकते हैं। पूरा पाठ पढ़ने के लिए नीचे स्रोत खोलें।</p>
+<p><a href="https://lalbaug.dharmasthan.in/aartis/kali-chalisa" target="_blank" rel="noopener">श्री काली चालीसा — पूरा पाठ</a></p>
+<p class="smallnote">ऑफ़लाइन पढ़ने के लिए अपनी पसंद का प्रमाणित पाठ कॉपी करके नीचे “मेरी चालीसा / आरती” में सेव कर सकते हैं।</p>
+</details>
+<details>
+<summary>🔱 काली स्तुति और मंत्र</summary>
+<div class="v">
+<p>ॐ जयन्ती मङ्गला काली भद्रकाली कपालिनी।<br>दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तु ते॥</p>
+<p>ॐ क्रीं कालिकायै नमः।</p>
+
+</div>
+<p class="smallnote">मंत्र-जप अपनी पारिवारिक/गुरु-परंपरा के अनुसार करें। तांत्रिक अनुष्ठान के निर्देश यहाँ नहीं दिए गए हैं।</p>
+</details>
+<details>
+<summary>📖 कालिका पुराण — परिचय और विषय</summary>
+<p>कालिका पुराण शाक्त उपपुराण है, जिसका विशेष संबंध कामरूप (असम) और कामाख्या परंपरा से है। इसमें देवी को कालिका, महामाया और योगनिद्रा जैसे स्वरूपों में स्तुत किया गया है।</p>
+<ul>
+<li>काली एवं महामाया की महिमा और स्तुतियाँ</li><li>सती, शिव और देवी के प्राकट्य/विवाह से जुड़े आख्यान</li>
+<li>सती के अंगों और कामरूप पीठ की परंपरा</li><li>कामाख्या तथा देवी-उपासना से जुड़े विधान</li>
+<li>विभिन्न तीर्थ, पर्व और देवी-स्वरूप</li>
+</ul>
+<p><a href="https://sarvakosh.com/granth/kalika-purana-hindi" target="_blank" rel="noopener">कालिका पुराण — हिंदी अनुवाद एवं विषय-सूची</a></p>
+<p class="smallnote">पूरा ग्रंथ लंबा है; यह परिचय है, मूल ग्रंथ का विकल्प नहीं। पूजा-विधि के जटिल/तांत्रिक अंशों का अभ्यास योग्य गुरु और परंपरा के मार्गदर्शन में ही करें।</p>
+</details>
+<details>
+<summary>📜 दुर्गा सप्तशती / देवी माहात्म्य</summary>
+<p>देवी माहात्म्य मार्कण्डेय पुराण का प्रसिद्ध अंश है और इसमें 13 अध्याय हैं। माँ काली से जुड़े दो प्रमुख प्रसंग:</p>
+<ul><li><b>अध्याय 7 — चण्ड-मुण्ड वध:</b> देवी के उग्र स्वरूप का प्राकट्य और चण्ड-मुण्ड का अंत; इसी प्रसंग में चामुण्डा नाम जुड़ता है।</li>
+<li><b>अध्याय 8 — रक्तबीज वध:</b> रक्तबीज के रक्त से नए असुर उत्पन्न होने का प्रसंग; चामुण्डा रक्त को धरती पर गिरने से रोकती हैं और देवी उसका वध करती हैं।</li></ul>
+<p><a href="https://www.opensanatan.com/scriptures/devi-mahatmya/7" target="_blank" rel="noopener">अध्याय 7 — संस्कृत और अनुवाद</a> · <a href="https://www.opensanatan.com/scriptures/devi-mahatmya/8" target="_blank" rel="noopener">अध्याय 8 — संस्कृत और अनुवाद</a></p>
+<p><a href="https://devimahatmya.com/book/" target="_blank" rel="noopener">सभी 13 अध्याय — देवी माहात्म्य पुस्तकालय</a></p>
+</details>
+<details>
+<summary>🙏 माँ काली की कथाएँ और महिमा</summary>
+<h3>1. चण्ड-मुण्ड प्रसंग</h3>
+<p>देवी माहात्म्य के सातवें अध्याय में चण्ड और मुण्ड के विरुद्ध देवी का उग्र रूप प्रकट होता है। प्रसंग का भाव यह है कि अहंकार और अत्याचार के सामने दैवी शक्ति निर्भय होकर खड़ी होती है।</p>
+<h3>2. रक्तबीज प्रसंग</h3>
+<p>आठवें अध्याय में रक्तबीज की प्रत्येक रक्त-बूँद से नए असुर उत्पन्न होते हैं। देवी की योजना से चामुण्डा रक्त को फैलने से रोकती हैं। इसका प्रतीकात्मक संदेश है—समस्या को बढ़ने देने के बजाय उसकी जड़ पर काम करना।</p>
+<h3>3. सती और कामरूप की परंपरा</h3>
+<p>कालिका पुराण की परंपरा में सती, शिव, महामाया और कामरूप/कामाख्या पीठ से जुड़े आख्यान आते हैं। अलग-अलग पुराणों और क्षेत्रीय परंपराओं में विवरण भिन्न हो सकते हैं।</p>
+<h3>4. भक्त-परंपरा</h3>
+<p>रामकृष्ण परमहंस की दक्षिणेश्वर स्थित माँ काली-भक्ति आधुनिक भारतीय भक्ति-इतिहास की प्रसिद्ध परंपरा है। इसे पुराण की कथा नहीं, ऐतिहासिक संत-जीवन से जुड़ी भक्ति-परंपरा के रूप में पढ़ें। <a href="https://belurmath.org/sri-ramakrishna/" target="_blank" rel="noopener">रामकृष्ण मठ की जीवनी पढ़ें</a></p>
+<p class="smallnote">भक्तों की लोककथाओं में क्षेत्रीय रूपांतर मिलते हैं। नई कथा जोड़ते समय उसका स्रोत/परंपरा स्पष्ट रखें।</p>
+</details>
+<details>
+<summary>🪔 आरती, पूजा और दैनिक पाठ क्रम</summary>
+<ol><li>शांत स्थान पर बैठकर मन को स्थिर करें।</li><li>अपनी परंपरा के अनुसार दीप/धूप और पुष्प अर्पित करें।</li><li>सरल स्तुति या नाम-मंत्र का जप करें।</li><li>काली चालीसा या देवी माहात्म्य का चुना हुआ अध्याय पढ़ें।</li><li>अंत में क्षमा-प्रार्थना और मंगलकामना करें।</li></ol>
+<p>घर की परंपरा को प्राथमिकता दें। विशेष तांत्रिक साधना गुरु-मार्गदर्शन के बिना न करें।</p>
+</details>
+</section>
+</main><div id="black" hidden style="position:fixed;inset:0;background:#000;color:#666;z-index:9;touch-action:manipulation;user-select:none;display:none;flex-direction:column;align-items:center;justify-content:center"><span id="bn" style="font-size:60px"></span><span>कहीं भी टच करें</span><button id="ex" style="margin-top:80px;padding:10px 20px;background:#000;color:#777;border:1px solid #444;border-radius:8px">बाहर आएँ</button></div><button id="pop" aria-label="पॉपअप से जप">0</button>
+<script>
+const $=i=>document.getElementById(i),K='naamjap-v1';
+let D={name:'काली',goal:1080,days:{}},used=0;
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const key=(d=new Date())=>d.toLocaleDateString('en-CA');
+const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const row=(l,v,m)=>`<div class="row"><span style="width:64px;text-align:left">${l}</span><span class="bar"><i style="width:${Math.min(100,v/m*100)}%"></i></span><span style="width:48px;text-align:right">${v}</span></div>`;
+function draw(){
+const h=D.days[key()]||{},c=sum(h),g=D.goal||1;
+$('n').textContent=$('pop').textContent=c;$('nm').textContent=D.name;
+$('mala').textContent=`माला ${Math.floor(c/108)}, मनका ${c%108}`;
+$('tap').style.setProperty('--p',Math.min(100,c/g*100)+'%');
+$('left').textContent=c>=g?'आज का लक्ष्य पूरा हुआ':`लक्ष्य में ${g-c} बाकी`;
+let s='';for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);s+=row(i?d.toLocaleDateString('hi-IN',{day:'numeric',month:'short'}):'आज',sum(D.days[key(d)]),g)}
+$('days').innerHTML=s;
+const m=Math.max(1,...Object.values(h));
+$('hours').innerHTML=Object.keys(h).filter(x=>h[x]>0).sort((a,b)=>a-b).map(x=>row(x+':00',h[x],m)).join('')||'<p>पहला जप करते ही यहाँ दिखेगा।</p>';
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}draw()}
+function add(n){const d=D.days[key()]||(D.days[key()]={}),h=new Date().getHours();
+if(n>0){d[h]=(d[h]||0)+1;navigator.vibrate&&navigator.vibrate(sum(d)%108?25:[200,100,200])}
+else{const l=Object.keys(d).filter(x=>d[x]>0).sort((a,b)=>b-a)[0];if(l!==undefined)d[l]--}
+save()}
+$('name').value=D.name;$('goal').value=D.goal;
+$('name').oninput=e=>{D.name=e.target.value.trim()||'राम';save()};
+$('goal').oninput=e=>{D.goal=Math.max(1,+e.target.value||1);save()};
+$('tap').onclick=()=>add(1);$('undo').onclick=()=>add(-1);
+$('type').oninput=e=>{if(e.target.value.trim()===D.name){e.target.value='';add(1)}};
+$('mini').onclick=()=>{const p=$('pop').style;p.display=p.display==='block'?'none':'block'};
+let st;const p=$('pop');
+p.onpointerdown=e=>{st={x:e.clientX,y:e.clientY,l:p.offsetLeft,t:p.offsetTop,m:0};p.setPointerCapture(e.pointerId)};
+p.onpointermove=e=>{if(!st)return;const x=e.clientX-st.x,y=e.clientY-st.y;if(Math.hypot(x,y)>8)st.m=1;if(st.m){p.style.left=st.l+x+'px';p.style.top=st.t+y+'px';p.style.right=p.style.bottom='auto'}};
+p.onpointerup=()=>{if(st&&!st.m)add(1);st=null};
+p.onpointercancel=()=>st=null;
+p.onclick=e=>{if(!e.detail)add(1)};
+draw();
+const SH=[['कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥','गीता 2.47: कर्म पर आपका अधिकार है, फल पर नहीं। फल के लिए ही काम न करें और कर्म छोड़ें भी नहीं।'],
+['अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते। तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥','गीता 9.22: जो एक मन से मेरा स्मरण करते हैं, उनकी ज़रूरतों और रक्षा का भार मैं उठाता हूँ।'],
+['उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥','गीता 6.5: स्वयं को स्वयं ऊपर उठाएँ, गिराएँ नहीं। मन ही मित्र है और मन ही शत्रु।'],
+['ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥','महामृत्युंजय: हम त्रिनेत्र शिव को पूजते हैं। वे हमें मृत्यु के बंधन से छुड़ाएँ, अमृत से नहीं।']];
+let si=new Date().getDate()%SH.length,lock,tm;
+const shl=()=>{$('sh').textContent=SH[si][0];$('mn').textContent=SH[si][1]};shl();
+$('nx').onclick=()=>{si=(si+1)%SH.length;shl()};
+function extra(){const t=Object.values(D.days).reduce((a,d)=>a+sum(d),0),k=D.sankalp||125000;
+$('skt').textContent=`कुल ${t} / ${k}, बाकी ${Math.max(0,k-t)}`;$('bn').textContent=sum(D.days[key()]);
+$('list').innerHTML=Object.keys(D.days).sort().reverse().map(d=>`<p><input type="checkbox" value="${d}" style="width:auto"> ${d}: ${sum(D.days[d])} जप</p>`).join('')||'<p>अभी कोई रिकॉर्ड नहीं।</p>';$('del').textContent='चुने हुए मिटाएँ'}
+const old=draw;draw=()=>{old();extra()};
+$('sk').value=D.sankalp||125000;$('sk').oninput=e=>{D.sankalp=Math.max(1,+e.target.value||1);save()};
+$('all').onclick=()=>document.querySelectorAll('#list input').forEach(c=>c.checked=true);
+$('del').onclick=e=>{const c=[...document.querySelectorAll('#list input:checked')];if(!c.length)return;
+if(!e.target.textContent.startsWith('पक्का')){e.target.textContent=`पक्का? ${c.length} दिन मिटाएँ`;return}
+c.forEach(x=>delete D.days[x.value]);save()};
+$('dark').onclick=async()=>{$('black').style.display='flex';try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('black').onclick=()=>add(1);
+$('ex').onclick=e=>{e.stopPropagation();$('black').style.display='none';lock&&lock.release()};
+$('dh').onclick=()=>{const b=$('dh');if(tm){clearInterval(tm);tm=0;b.textContent='ध्यान शुरू करें';return}
+const end=Date.now()+300000;tm=setInterval(()=>{const r=Math.ceil((end-Date.now())/1000);
+if(r<=0){clearInterval(tm);tm=0;b.textContent='ध्यान पूरा हुआ';navigator.vibrate&&navigator.vibrate([300,150,300]);return}
+b.textContent=`${Math.floor((300-r)/5)%2?'साँस छोड़ें':'साँस लें'}  ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')} (रोकने के लिए दबाएँ)`},1000)};
+draw();
+const P={'ध्यान श्लोक':['करालवदनां घोरां मुक्तकेशीं चतुर्भुजाम्।','कालिकां दक्षिणां दिव्यां मुण्डमालाविभूषिताम्॥'],
+'स्तुति':['ॐ जयन्ती मङ्गला काली भद्रकाली कपालिनी।','दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तु ते॥'],
+'क्षमा प्रार्थना':['आवाहनं न जानामि न जानामि विसर्जनम्।','पूजां चैव न जानामि क्षमस्व परमेश्वरि॥'],
+'देवी अपराध क्षमापन (पहले 2 श्लोक)':['न मन्त्रं नो यन्त्रं तदपि च न जाने स्तुतिमहो','न चाह्वानं ध्यानं तदपि च न जाने स्तुतिकथाः।','न जाने मुद्रास्ते तदपि च न जाने विलपनं','परं जाने मातस्त्वदनुसरणं क्लेशहरणम्॥','विधेरज्ञानेन द्रविणविरहेणालसतया','विधेयाशक्यत्वात्तव चरणयोर्या च्युतिरभूत्।','तदेतत्क्षन्तव्यं जननि सकलोद्धारिणि शिवे','कुपुत्रो जायेत क्वचिदपि कुमाता न भवति॥'],'मेरी चालीसा / आरती':[]};
+let pi=0;const lines=()=>$('pk').value.startsWith('मेरी')?$('my').value.split('\n').filter(x=>x.trim()):P[$('pk').value];
+const sl=()=>{const l=lines();pi=l.length?pi%l.length:0;$('ln').textContent=l[pi]||'पहले नीचे अपना पाठ जोड़ें।';$('ln').style.filter='';$('pos').textContent=l.length?`पंक्ति ${pi+1} / ${l.length}`:''};
+$('pk').innerHTML=Object.keys(P).map(k=>`<option>${k}</option>`).join('');$('pk').onchange=()=>{pi=0;sl()};
+$('nl').onclick=()=>{pi++;sl()};$('hd').onclick=()=>{const e=$('ln').style;e.filter=e.filter?'':'blur(8px)'};
+$('sp').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('ln').textContent);u.lang='hi-IN';u.rate=.75;speechSynthesis.speak(u)};
+$('my').value=D.my||'';$('my').oninput=e=>{D.my=e.target.value;save();sl()};
+$('kj').onclick=()=>{D.name=$('name').value='काली';save();scrollTo({top:0,behavior:'smooth'})};
+$('tap').addEventListener('click',()=>{const e=document.createElement('span'),r=$('tap').getBoundingClientRect();e.className='stk';e.textContent=['🌺','🔱','🪔'][sum(D.days[key()])%3];e.style.left=r.left+Math.random()*r.width+'px';e.style.top=r.top+r.height/2+'px';document.body.appendChild(e);setTimeout(()=>{e.style.transform='translateY(-160px)';e.style.opacity=0},20);setTimeout(()=>e.remove(),1100)});
+sl();
+
+// Backup/restore: exports the complete app data object; localStorage remains primary storage.
+function setBackupStatus(msg){const el=$('backupStatus');if(el)el.textContent=msg;}
+$('exportBackup').onclick=()=>{
+  try{
+    const payload={app:'Naam Jap Counter',formatVersion:1,exportedAt:new Date().toISOString(),data:D};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='naam-jap-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    setBackupStatus('बैकअप डाउनलोड शुरू हो गया। फ़ाइल को Google Drive या किसी सुरक्षित जगह पर रखें।');
+  }catch(e){setBackupStatus('बैकअप नहीं बन पाया: '+e.message);}
+};
+$('importBackupBtn').onclick=()=>$('importBackupFile').click();
+$('importBackupFile').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{
+    const raw=JSON.parse(await f.text()),incoming=raw.data||raw;
+    if(!incoming||typeof incoming!=='object'||!incoming.days||typeof incoming.days!=='object')throw new Error('यह नाम जप काउंटर का सही बैकअप नहीं है।');
+    if(!confirm('मौजूदा डेटा की जगह बैकअप का डेटा लोड होगा। पहले मौजूदा डेटा का बैकअप डाउनलोड कर लें। जारी रखें?')){e.target.value='';return;}
+    D=Object.assign({name:'काली',goal:1080,days:{}},incoming);
+    localStorage.setItem(K,JSON.stringify(D));
+    $('name').value=D.name;$('goal').value=D.goal;$('sk').value=D.sankalp||125000;$('my').value=D.my||'';
+    draw();sl();setBackupStatus('बैकअप सफलतापूर्वक वापस लोड हो गया।');
+  }catch(err){setBackupStatus('बैकअप लोड नहीं हुआ: '+err.message);}
+  e.target.value='';
+};
+</script>
+</body></html>
